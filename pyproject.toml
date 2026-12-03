@@ -1,0 +1,16 @@
+[project]
+name = "bb-runtimes-extender-template"
+version = "0.1.0"
+description = "Template for external target definitions for bb-runtimes"
+requires-python = ">=3.12"
+dependencies = ["bb_runtimes_targets_gen"]
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["prebuild"]
+
+[tool.setuptools.packages.find]
+include = ["runtime_definition*"]

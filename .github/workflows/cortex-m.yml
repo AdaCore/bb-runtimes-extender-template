@@ -1,0 +1,51 @@
+name: Generate and build template with Alire toolchain (ARM ELF)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }} with Alire
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [example-aster-a9, example-birch-m3]
+    defaults:
+      run:
+        working-directory: template
+    steps:
+      - name: Check out template
+        uses: actions/checkout@v6
+        with:
+          path: template
+          persist-credentials: false
+
+      - name: Check out bb-runtimes
+        uses: actions/checkout@v6
+        with:
+          repository: AdaCore/bb-runtimes
+          ref: release/bb-runtimes-restructuring
+          path: bb-runtimes
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Set up Alire
+        uses: alire-project/setup-alire@latest
+        with:
+          toolchain: --disable-assistant
+
+      - name: Generate and build the selected runtime profiles
+        env:
+          GNAT_ARM_ELF_VERSION: "16.1.0"
+          RUNTIME_TARGET: ${{ matrix.target }}
+        run: ./ci/build-cortex-m.sh "$RUNTIME_TARGET"

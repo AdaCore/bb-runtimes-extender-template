@@ -1,0 +1,13 @@
+uvenv/
+.prebuild_metadata/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+generated/
