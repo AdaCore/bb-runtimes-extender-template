@@ -1,6 +1,6 @@
 # bb-runtimes extender template
 
-[![Build with Alire](https://github.com/zakaria1193-adacore/bb-runtimes-extender-template/actions/workflows/cortex-m.yml/badge.svg?branch=main)](https://github.com/zakaria1193-adacore/bb-runtimes-extender-template/actions/workflows/cortex-m.yml)
+[![Build with Alire](https://github.com/adacore/bb-runtimes-extender-template/actions/workflows/cortex-m.yml/badge.svg?branch=main)](https://github.com/adacore/bb-runtimes-extender-template/actions/workflows/cortex-m.yml)
 
 This template shows two ways to extend [bb-runtimes](https://github.com/AdaCore/bb-runtimes).
 Follow the [guide to extending bb-runtimes with your own target](https://bb-runtimes.readthedocs.io/en/latest/user_guides/extending_with_your_own_target.html).
